@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flores de Bach — Bienestar Natural</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     CSS VARIABLES & RESET
+  ============================================================ */
+  :root {
+    --sage:      #7a9e7e;
+    --sage-light:#a8c5ac;
+    --cream:     #f7f3ec;
+    --warm:      #e8ddd0;
+    --terracotta:#b5705b;
+    --forest:    #3d5a40;
+    --mist:      #c8d8ca;
+    --gold:      #c9a84c;
+    --dark:      #1e2a1f;
+    --text:      #2e3d2f;
+    --text-soft: #5a6b5b;
+    --white:     #ffffff;
+    --shadow:    rgba(61,90,64,.12);
+    --radius:    16px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ============================================================
+     BACKGROUND TEXTURE
+  ============================================================ */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(168,197,172,.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 70% at 90% 80%, rgba(201,168,76,.08) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(200,216,202,.12) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ============================================================
+     TYPOGRAPHY
+  ============================================================ */
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.2;
+    color: var(--forest);
+  }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 300; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 400; }
+  h3 { font-size: 1.3rem; font-weight: 600; }
+  p { color: var(--text-soft); }
+
+  /* ============================================================
+     NAVBAR
+  ============================================================ */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,243,236,.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(122,158,126,.2);
+    padding: 0 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--forest);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .nav-brand span { font-size: 1.5rem; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-soft);
+    font-size: .88rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color .25s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--sage); }
+
+  .nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #nav-user-info {
+    font-size: .85rem;
+    color: var(--text-soft);
+    display: none;
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--forest);
+    border-radius: 2px;
+    transition: all .3s;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed;
+      top: 68px;
+      left: 0; right: 0;
+      background: var(--cream);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 16px 5vw;
+      border-bottom: 1px solid var(--mist);
+      transform: translateY(-120%);
+      transition: transform .35s ease;
+      z-index: 99;
+    }
+    .nav-links.open { transform: translateY(0); }
+    .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--mist); width: 100%; }
+    .hamburger { display: flex; }
+    .nav-auth { display: none !important; }
+  }
+
+  /* ============================================================
+     BUTTONS
+  ============================================================ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .25s ease;
+    border: none;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--sage);
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(122,158,126,.35);
+  }
+  .btn-primary:hover { background: var(--forest); box-shadow: 0 6px 24px rgba(61,90,64,.3); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--forest);
+    border: 1.5px solid var(--sage-light);
+  }
+  .btn-outline:hover { background: var(--mist); border-color: var(--sage); }
+  .btn-danger {
+    background: var(--terracotta);
+    color: var(--white);
+  }
+  .btn-danger:hover { background: #8f4f3e; }
+  .btn-sm { padding: 8px 16px; font-size: .82rem; }
+
+  /* ============================================================
+     SECTIONS (show/hide)
+  ============================================================ */
+  .page { display: none; position: relative; z-index: 1; }
+  .page.active { display: block; }
+
+  /* ============================================================
+     HERO / INICIO
+  ============================================================ */
+  .hero {
+    min-height: calc(100vh - 68px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 5vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(122,158,126,.12);
+    border: 1px solid rgba(122,158,126,.25);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: .8rem;
+    color: var(--sage);
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 { max-width: 700px; margin-bottom: 24px; }
+  .hero h1 em { color: var(--sage); font-style: italic; }
+
+  .hero p.lead {
+    max-width: 560px;
+    font-size: 1.05rem;
+    margin-bottom: 36px;
+    color: var(--text-soft);
+  }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .hero-deco {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(480px, 50vw);
+    opacity: .3;
+    pointer-events: none;
+    font-size: min(380px, 42vw);
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* About section */
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .about-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: 0 2px 20px var(--shadow);
+    border: 1px solid rgba(122,158,126,.12);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .about-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px var(--shadow); }
+  .about-card .icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .about-card h3 { margin-bottom: 10px; }
+
+  /* Timeline */
+  .timeline {
+    margin-top: 56px;
+    padding: 48px 5vw;
+    background: var(--forest);
+    border-radius: var(--radius);
+    color: var(--cream);
+  }
+  .timeline h2 { color: var(--mist); margin-bottom: 36px; }
+  .timeline-items { display: flex; flex-direction: column; gap: 32px; }
+  .timeline-item { display: flex; gap: 20px; align-items: flex-start; }
+  .timeline-dot {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .timeline-item p { color: rgba(247,243,236,.75); margin-top: 4px; }
+  .timeline-item h4 { color: var(--cream); font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
+
+  /* ============================================================
+     DIRECTORIO
+  ============================================================ */
+  .section-header { text-align: center; padding: 72px 5vw 48px; }
+  .section-header p { max-width: 560px; margin: 16px auto 0; }
+
+  .flowers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 0 5vw 80px;
+  }
+
+  .flower-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: 0 2px 16px var(--shadow);
+    border: 1px solid rgba(122,158,126,.1);
+    transition: all .28s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .flower-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sage-light), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .flower-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px var(--shadow); }
+  .flower-card:hover::before { transform: scaleX(1); }
+
+  .flower-emoji { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+  .flower-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--forest); font-weight: 600; }
+  .flower-latin { font-size: .82rem; color: var(--sage); font-style: italic; margin-bottom: 10px; display: block; }
+  .flower-desc { font-size: .9rem; color: var(--text-soft); }
+  .flower-tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 12px;
+    background: rgba(122,158,126,.1);
+    border-radius: 50px;
+    font-size: .78rem;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  /* ============================================================
+     AUTH MODALS
+  ============================================================ */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30,42,31,.5);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 44px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 24px 80px rgba(30,42,31,.25);
+    position: relative;
+    animation: modalIn .3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 18px;
+    background: none; border: none;
+    font-size: 1.4rem; cursor: pointer;
+    color: var(--text-soft);
+    transition: color .2s;
+  }
+  .modal-close:hover { color: var(--terracotta); }
+
+  .modal h2 { margin-bottom: 8px; }
+  .modal p { margin-bottom: 28px; font-size: .9rem; }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--mist);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .93rem;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(122,158,126,.18);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-msg {
+    font-size: .85rem;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    display: none;
+  }
+  .form-msg.error { background: rgba(181,112,91,.12); color: var(--terracotta); display: block; }
+  .form-msg.success { background: rgba(122,158,126,.12); color: var(--forest); display: block; }
+
+  .modal-switch { margin-top: 20px; text-align: center; font-size: .88rem; color: var(--text-soft); }
+  .modal-switch a { color: var(--sage); cursor: pointer; text-decoration: underline; }
+
+  /* ============================================================
+     CUESTIONARIO
+  ============================================================ */
+  .quiz-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 5vw 80px;
+  }
+
+  .quiz-step { display: none; }
+  .quiz-step.active { display: block; animation: fadeUp .4s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 36px;
+  }
+  .quiz-progress-bar {
+    flex: 1;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--mist);
+    transition: background .4s;
+  }
+  .quiz-progress-bar.filled { background: var(--sage); }
+
+  .question-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: 0 2px 20px var(--shadow);
+    margin-bottom: 28px;
+  }
+  .question-num {
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--forest);
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  .options-grid { display: flex; flex-direction: column; gap: 12px; }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--mist);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all .2s;
+    background: var(--cream);
+  }
+  .option-label:hover { border-color: var(--sage-light); background: rgba(122,158,126,.06); }
+  .option-label input[type="radio"] { display: none; }
+  .option-label.selected {
+    border-color: var(--sage);
+    background: rgba(122,158,126,.1);
+    color: var(--forest);
+  }
+  .option-dot {
+    width: 18px; height: 18px;
+    border: 2px solid var(--mist);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all .2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-label.selected .option-dot {
+    border-color: var(--sage);
+    background: var(--sage);
+  }
+  .option-label.selected .option-dot::after {
+    content: '';
+    display: block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  /* Resultado */
+  .result-card {
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: var(--radius);
+    padding: 44px 36px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(61,90,64,.3);
+  }
+  .result-card h2 { color: var(--mist); margin-bottom: 20px; }
+  .result-flowers { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 28px 0; }
+  .result-flower-tag {
+    background: rgba(168,197,172,.2);
+    border: 1px solid rgba(168,197,172,.4);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: .92rem;
+    color: var(--sage-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+  }
+  .result-note { font-size: .88rem; color: rgba(247,243,236,.65); margin-top: 20px; }
+
+  /* ============================================================
+     ADMIN PANEL
+  ============================================================ */
+  .admin-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 5vw 80px;
+  }
+
+  .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .admin-stat {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .admin-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    color: var(--forest);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .admin-stat p { font-size: .82rem; }
+
+  .diagnostic-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: 0 2px 14px var(--shadow);
+    margin-bottom: 20px;
+    border-left: 4px solid var(--sage);
+    transition: box-shadow .25s;
+  }
+  .diagnostic-card:hover { box-shadow: 0 4px 24px var(--shadow); }
+  .diagnostic-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .diagnostic-user { font-weight: 500; color: var(--forest); }
+  .diagnostic-date { font-size: .82rem; color: var(--text-soft); }
+  .diagnostic-answers { margin-bottom: 14px; }
+  .diagnostic-answers details summary {
+    cursor: pointer;
+    font-size: .88rem;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .diagnostic-answers ol { margin-left: 20px; font-size: .88rem; color: var(--text-soft); margin-top: 8px; }
+  .diagnostic-result {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .diagnostic-result span { font-size: .82rem; color: var(--text-soft); }
+  .diag-flower {
+    background: rgba(122,158,126,.12);
+    color: var(--forest);
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: .84rem;
+    font-weight: 500;
+  }
+
+  /* ============================================================
+     CONTACTO
+  ============================================================ */
+  .contact-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 5vw 80px;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  .contact-info h3 { margin-bottom: 24px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .contact-item .ci-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: rgba(122,158,126,.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-item .ci-label { font-size: .78rem; font-weight: 500; color: var(--sage); text-transform: uppercase; letter-spacing: .06em; }
+  .contact-item .ci-value { font-size: .93rem; color: var(--text); }
+
+  .contact-socials { display: flex; gap: 12px; margin-top: 28px; }
+  .social-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(122,158,126,.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--forest);
+    transition: all .25s;
+    cursor: pointer;
+  }
+  .social-btn:hover { background: var(--sage); color: var(--white); transform: translateY(-2px); }
+
+  .contact-form-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: 0 2px 20px var(--shadow);
+  }
+
+  /* ============================================================
+     FOOTER
+  ============================================================ */
+  footer {
+    background: var(--dark);
+    color: rgba(247,243,236,.7);
+    padding: 56px 5vw 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+  footer h4 { color: var(--cream); font-family: 'Cormorant Garamond', serif; margin-bottom: 16px; font-size: 1.1rem; }
+  footer a { color: rgba(247,243,236,.55); text-decoration: none; display: block; margin-bottom: 8px; font-size: .88rem; transition: color .2s; }
+  footer a:hover { color: var(--sage-light); }
+  .footer-bottom { border-top: 1px solid rgba(247,243,236,.1); padding-top: 24px; text-align: center; font-size: .82rem; }
+
+  /* ============================================================
+     MISC
+  ============================================================ */
+  .tag-restricted {
+    display: inline-block;
+    background: rgba(181,112,91,.12);
+    color: var(--terracotta);
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: .78rem;
+    font-weight: 500;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .empty-state .es-icon { font-size: 3rem; margin-bottom: 16px; }
+  .empty-state h3 { margin-bottom: 8px; }
+
+  .alert {
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    font-size: .9rem;
+  }
+  .alert-warning {
+    background: rgba(201,168,76,.1);
+    border: 1px solid rgba(201,168,76,.3);
+    color: #7a5c1e;
+  }
+  .alert-info {
+    background: rgba(122,158,126,.1);
+    border: 1px solid rgba(122,158,126,.25);
+    color: var(--forest);
+  }
+
+  /* Section padding utility */
+  .section-pad { padding: 72px 5vw; }
+
+  /* Mobile user info strip */
+  .mobile-user-strip {
+    display: none;
+    background: rgba(122,158,126,.1);
+    padding: 8px 5vw;
+    font-size: .83rem;
+    color: var(--text-soft);
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 68px;
+    z-index: 98;
+  }
+  @media (max-width: 768px) { .mobile-user-strip { display: flex; } }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(122,158,126,.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    transition: all .25s;
+  }
+  .scroll-top:hover { background: var(--forest); transform: translateY(-2px); }
+  .scroll-top.visible { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav>
+  <a class="nav-brand" onclick="showPage('inicio')">
+    <span>🌸</span> Flores de Bach
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('inicio'); closeMenu()">Inicio</a></li>
+    <li><a onclick="showPage('directorio'); closeMenu()">Directorio</a></li>
+    <li><a onclick="showPageQuiz(); closeMenu()">Cuestionario</a></li>
+    <li><a onclick="showPage('contacto'); closeMenu()">Contacto</a></li>
+    <li id="navAdminLink" style="display:none"><a onclick="showPageAdmin(); closeMenu()">⚙️ Admin</a></li>
+  </ul>
+  <div class="nav-auth">
+    <span id="nav-user-info"></span>
+    <button class="btn btn-outline btn-sm" id="btnNavLogin" onclick="openModal('loginModal')">Iniciar sesión</button>
+    <button class="btn btn-outline btn-sm" id="btnNavRegister" onclick="openModal('registerModal')">Registrarse</button>
+    <button class="btn btn-danger btn-sm" id="btnNavLogout" style="display:none" onclick="logout()">Cerrar sesión</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile user strip -->
+<div class="mobile-user-strip" id="mobileUserStrip">
+  <span id="mobileUserName"></span>
+  <button class="btn btn-danger btn-sm" onclick="logout()">Salir</button>
+</div>
+
+<!-- ============================================================
+     MODALS
+============================================================ -->
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2>Bienvenida de nuevo</h2>
+    <p>Inicia sesión para acceder a tu perfil y cuestionarios</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="tu@email.com">
+    </div>
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" id="loginPass" placeholder="••••••••">
+    </div>
+    <div class="form-msg" id="loginMsg"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="doLogin()">Entrar →</button>
+    <div class="modal-switch">¿No tienes cuenta? <a onclick="closeModal('loginModal'); openModal('registerModal')">Regístrate gratis</a></div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <h2>Crear cuenta</h2>
+    <p>Únete y descubre las flores que necesitas</p>
+    <div class="form-group">
+      <label>Nombre completo</label>
+      <input type="text" id="regName" placeholder="María García">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="tu@email.com">
+    </div>
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" id="regPass" placeholder="Mínimo 6 caracteres">
+    </div>
+    <div class="form-msg" id="regMsg"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="doRegister()">Crear cuenta →</button>
+    <div class="modal-switch">¿Ya tienes cuenta? <a onclick="closeModal('registerModal'); openModal('loginModal')">Inicia sesión</a></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: INICIO
+============================================================ -->
+<div class="page active" id="page-inicio">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">🌿 Medicina floral natural</div>
+    <h1>El lenguaje<br>secreto de las <em>flores</em></h1>
+    <p class="lead">Las Flores de Bach son 38 remedios florales que armonizan tus emociones, devuelven el equilibrio interior y potencian tu bienestar de forma natural y suave.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="showPage('directorio')">Explorar flores 🌸</button>
+      <button class="btn btn-outline" onclick="showPageQuiz()">Hacer cuestionario →</button>
+    </div>
+    <div class="hero-deco">🌸</div>
+  </section>
+
+  <!-- About -->
+  <section class="section-pad">
+    <div style="max-width:800px; margin:0 auto;">
+      <h2 style="margin-bottom:16px">¿Qué son las Flores de Bach?</h2>
+      <p style="font-size:1.05rem; max-width:680px">Desarrolladas por el médico y homeópata británico <strong style="color:var(--forest)">Edward Bach</strong> entre 1926 y 1936, las Flores de Bach son un sistema de 38 preparados florales elaborados a partir de flores silvestres y de arbusto. Bach creía que las enfermedades físicas tienen su origen en conflictos emocionales y estados negativos de la mente.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="icon">🔬</div>
+        <h3>¿Cómo funcionan?</h3>
+        <p>Actúan sobre los estados emocionales negativos, elevando las vibraciones del cuerpo sutil y permitiendo que las emociones positivas reemplcen a las negativas, generando armonía interior.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🌿</div>
+        <h3>100% Natural</h3>
+        <p>Los remedios se preparan infusionando flores en agua de manantial bajo la luz del sol o por ebullición, luego diluidos en brandy como conservante. Sin contraindicaciones ni efectos secundarios.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">🧘</div>
+        <h3>Bienestar integral</h3>
+        <p>Las flores trabajan en siete grupos: miedo, incertidumbre, falta de interés, soledad, hipersensibilidad, desánimo y excesiva preocupación por los demás.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon">💧</div>
+        <h3>Rescue Remedy</h3>
+        <p>La fórmula de emergencia más conocida del mundo combina cinco flores para situaciones de estrés agudo, crisis o shock emocional, con efecto rápido y suave.</p>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <h2>Historia de Edward Bach</h2>
+      <div class="timeline-items">
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div>
+            <h4>1886 — Nacimiento</h4>
+            <p>Edward Bach nace en Moseley, Birmingham, Inglaterra. Desde pequeño muestra un profundo amor por la naturaleza y una vocación sanadora.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div>
+            <h4>1919 — Investigación bacteriana</h4>
+            <p>Trabaja en el Hospital Homeopático de Londres, donde desarrolla nosodes intestinales. Observa que pacientes con mismas emociones responden a mismos tratamientos.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div>
+            <h4>1930 — El gran descubrimiento</h4>
+            <p>Abandona su exitosa consulta en Londres y se retira al campo galés para buscar en la naturaleza remedios más simples. Descubre las primeras flores.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">4</div>
+          <div>
+            <h4>1936 — Sistema completo</h4>
+            <p>Con 38 remedios florales completados, Bach afirma que el sistema está completo. Muere ese mismo año a los 50 años, dejando un legado que cambiaría la medicina alternativa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px">
+      <a href="https://www.bachcentre.com" target="_blank" class="btn btn-outline">Más información en Bach Centre →</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     PAGE: DIRECTORIO
+============================================================ -->
+<div class="page" id="page-directorio">
+  <div class="section-header">
+    <h2>Directorio de Flores de Bach</h2>
+    <p>Las 38 flores clasificadas por estado emocional. Encuentra la que resuena con lo que sientes.</p>
+  </div>
+  <div class="flowers-grid" id="flowersGrid"></div>
+</div>
+
+<!-- ============================================================
+     PAGE: CUESTIONARIO
+============================================================ -->
+<div class="page" id="page-cuestionario">
+  <div class="quiz-wrapper">
+
+    <!-- Si no está logueado -->
+    <div id="quizGate" style="display:none; text-align:center; padding:60px 0">
+      <div style="font-size:3rem; margin-bottom:16px">🔐</div>
+      <h2 style="margin-bottom:12px">Acceso restringido</h2>
+      <p style="margin-bottom:28px">Necesitas iniciar sesión para realizar el cuestionario diagnóstico personalizado.</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="openModal('loginModal')">Iniciar sesión</button>
+        <button class="btn btn-outline" onclick="openModal('registerModal')">Registrarse gratis</button>
+      </div>
+    </div>
+
+    <!-- El cuestionario real -->
+    <div id="quizContent" style="display:none">
+      <h2 style="margin-bottom:8px">Cuestionario diagnóstico</h2>
+      <p style="margin-bottom:32px">Responde con sinceridad. No hay respuestas correctas o incorrectas. El sistema sugerirá las flores que mejor se adapten a tu estado emocional actual.</p>
+
+      <div class="quiz-progress" id="quizProgress"></div>
+
+      <div id="quizSteps"></div>
+
+      <!-- Resultado -->
+      <div class="quiz-step" id="quizResult" style="display:none">
+        <div class="result-card">
+          <div style="font-size:2.5rem; margin-bottom:16px">🌸</div>
+          <h2>Tu diagnóstico floral</h2>
+          <p style="color:rgba(247,243,236,.75); margin-bottom:20px">Basado en tus respuestas, el sistema recomienda:</p>
+          <div class="result-flowers" id="resultFlowers"></div>
+          <div id="resultExplanation" style="margin-top:20px; text-align:left"></div>
+          <p class="result-note">Este diagnóstico ha sido guardado en tu perfil. Consulta con un terapeuta especializado antes de iniciar cualquier tratamiento.</p>
+        </div>
+        <div style="text-align:center; margin-top:28px">
+          <button class="btn btn-outline" onclick="resetQuiz()">Hacer otro cuestionario</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: ADMIN
+============================================================ -->
+<div class="page" id="page-admin">
+  <div class="admin-wrapper">
+    <h2 style="margin-bottom:8px">Panel de administración</h2>
+    <p style="margin-bottom:36px">Vista general de todos los diagnósticos generados en el sistema.</p>
+
+    <div class="admin-stats" id="adminStats"></div>
+
+    <h3 style="margin-bottom:20px">Diagnósticos registrados</h3>
+    <div id="adminDiagnostics"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: CONTACTO
+============================================================ -->
+<div class="page" id="page-contacto">
+  <div class="contact-wrapper">
+    <div class="section-header" style="padding:48px 0 40px; text-align:left">
+      <h2>Ponte en contacto</h2>
+      <p>Estamos aquí para ayudarte en tu camino hacia el equilibrio emocional.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Información de contacto</h3>
+        <div class="contact-item">
+          <div class="ci-icon">📧</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value">contacto@floresbach.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Teléfono</div>
+            <div class="ci-value">+34 123 456 789</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Dirección</div>
+            <div class="ci-value">Calle de las Flores 12, Madrid, España</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🕐</div>
+          <div>
+            <div class="ci-label">Horario</div>
+            <div class="ci-value">Lun–Vie 9:00–18:00</div>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a class="social-btn" title="Instagram">📸</a>
+          <a class="social-btn" title="Facebook">💬</a>
+          <a class="social-btn" title="Twitter">🐦</a>
+          <a class="social-btn" title="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <h3 style="margin-bottom:24px">Envíanos un mensaje</h3>
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" id="contactName" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="contactEmail" placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea id="contactMsg" placeholder="¿En qué podemos ayudarte?"></textarea>
+        </div>
+        <div class="form-msg" id="contactFormMsg"></div>
+        <button class="btn btn-primary" style="width:100%" onclick="sendContact()">Enviar mensaje 🌿</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>🌸 Flores de Bach</h4>
+      <p style="font-size:.88rem; margin-bottom:20px; max-width:300px">Remedios florales naturales para el equilibrio emocional. Basados en el sistema original del Dr. Edward Bach.</p>
+      <p style="font-size:.8rem">📧 contacto@floresbach.com</p>
+      <p style="font-size:.8rem">📞 +34 123 456 789</p>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <a onclick="showPage('inicio')">Inicio</a>
+      <a onclick="showPage('directorio')">Directorio de flores</a>
+      <a onclick="showPageQuiz()">Cuestionario</a>
+      <a onclick="showPage('contacto')">Contacto</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="#">Aviso legal</a>
+      <a href="#">Política de privacidad</a>
+      <a href="#">Cookies</a>
+      <a href="#">Términos de uso</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Flores de Bach. Todos los derechos reservados. · Los remedios florales no son un sustituto del tratamiento médico profesional.</p>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+'use strict';
+
+/* ============================================================
+   DATOS: 38 FLORES DE BACH (mostramos 15 en directorio)
+============================================================ */
+const FLOWERS = [
+  { emoji:'🌼', name:'Mimulus',    latin:'Mimulus guttatus',     desc:'Para miedos conocidos y concretos: miedo a la enfermedad, a la oscuridad, a quedarse solo.',  tag:'Miedo' },
+  { emoji:'🌿', name:'Aspen',      latin:'Populus tremula',       desc:'Para miedos vagos e inexplicables, ansiedad sin causa aparente, terror nocturno.',           tag:'Miedo' },
+  { emoji:'🌾', name:'Rock Rose',  latin:'Helianthemum nummularium', desc:'Para el pánico extremo, terror paralizante y situaciones de emergencia.',               tag:'Miedo' },
+  { emoji:'🍀', name:'Cerato',     latin:'Ceratostigma willmottiana', desc:'Para quienes dudan de sus propias decisiones y buscan consejo constantemente.',          tag:'Incertidumbre' },
+  { emoji:'🌱', name:'Scleranthus',latin:'Scleranthus annuus',    desc:'Para la indecisión entre dos opciones, cambios de humor bruscos y falta de equilibrio.',     tag:'Incertidumbre' },
+  { emoji:'🌸', name:'Wild Oat',   latin:'Bromus ramosus',        desc:'Para quienes buscan su propósito en la vida sin encontrar dirección clara.',                 tag:'Incertidumbre' },
+  { emoji:'🌺', name:'Clematis',   latin:'Clematis vitalba',      desc:'Para el soñador que vive en un mundo de fantasía, falta de concentración y presencia.',      tag:'Falta de interés' },
+  { emoji:'🌻', name:'Honeysuckle',latin:'Lonicera caprifolium',  desc:'Para la nostalgia excesiva, vivir en el pasado e incapacidad de adaptarse al presente.',     tag:'Falta de interés' },
+  { emoji:'🌷', name:'Chicory',    latin:'Cichorium intybus',     desc:'Para el amor posesivo, la sobreprotección y la necesidad de recibir atención constante.',    tag:'Soledad' },
+  { emoji:'🪷', name:'Water Violet',latin:'Hottonia palustris',   desc:'Para personas reservadas y orgullosas que se aíslan y tienen dificultad para conectar.',    tag:'Soledad' },
+  { emoji:'🌾', name:'Heather',    latin:'Calluna vulgaris',      desc:'Para quienes solo hablan de sí mismos, necesitan compañía constante y temen la soledad.',    tag:'Soledad' },
+  { emoji:'🍃', name:'Agrimony',   latin:'Agrimonia eupatoria',   desc:'Para quienes ocultan sus preocupaciones tras una fachada alegre; sufren en silencio.',       tag:'Hipersensibilidad' },
+  { emoji:'🌿', name:'Walnut',     latin:'Juglans regia',         desc:'Para protegerse de influencias externas durante cambios importantes de vida.',               tag:'Hipersensibilidad' },
+  { emoji:'🌼', name:'Elm',        latin:'Ulmus procera',         desc:'Para el agotamiento temporal de responsables que sienten que no pueden con todo.',           tag:'Desánimo' },
+  { emoji:'🌱', name:'Gentian',    latin:'Gentiana amarella',     desc:'Para el desánimo causado por un contratiempo conocido; fácil desaliento ante dificultades.', tag:'Desánimo' },
+];
+
+/* ============================================================
+   CUESTIONARIO: PREGUNTAS Y LÓGICA DE DIAGNÓSTICO
+============================================================ */
+const QUESTIONS = [
+  {
+    text: '¿Con qué frecuencia sientes miedo o ansiedad sin una razón concreta que lo explique?',
+    key: 'vague_fear',
+    options: ['Nunca','A veces','Frecuentemente','Siempre']
+  },
+  {
+    text: '¿Tienes dificultad para tomar decisiones o confías poco en tu propio criterio?',
+    key: 'indecision',
+    options: ['Nunca','A veces','Frecuentemente','Siempre']
+  },
+  {
+    text: '¿Te sientes triste, desanimado o sin energía para afrontar el día a día?',
+    key: 'sadness',
+    options: ['Nunca','A veces','Frecuentemente','Siempre']
+  },
+  {
+    text: '¿Sueles preocuparte en exceso por los demás o necesitas sentirte necesitado/a?',
+    key: 'possessiveness',
+    options: ['Nunca','A veces','Frecuentemente','Siempre']
+  },
+  {
+    text: '¿Con qué frecuencia te sientes solo/a o incomprendido/a por las personas de tu entorno?',
+    key: 'loneliness',
+    options: ['Nunca','A veces','Frecuentemente','Siempre']
+  },
+  {
+    text: '¿Tiendes a soñar despierto/a o a vivir más en el pasado/futuro que en el presente?',
+    key: 'dreamy',
+    options: ['Nunca','A veces','Frecuentemente','Siempre']
+  },
+  {
+    text: '¿Sientes miedo a situaciones concretas (oscuridad, alturas, enfermedad, hablar en público)?',
+    key: 'concrete_fear',
+    options: ['Nunca','A veces','Frecuentemente','Siempre']
+  },
+  {
+    text: '¿Estás atravesando un cambio importante en tu vida (trabajo, relación, mudanza)?',
+    key: 'change',
+    options: ['No','Un poco','Sí, bastante','Es un momento muy difícil']
+  }
+];
+
+/* Lógica: cada respuesta tiene un índice 0-3 (Nunca=0, Siempre=3) */
+/* Las flores se sugieren si su puntuación supera un umbral */
+const DIAGNOSIS_LOGIC = [
+  { flower: 'Aspen',       condition: r => r.vague_fear >= 2 },
+  { flower: 'Mimulus',     condition: r => r.concrete_fear >= 2 },
+  { flower: 'Rock Rose',   condition: r => r.vague_fear === 3 && r.concrete_fear >= 2 },
+  { flower: 'Cerato',      condition: r => r.indecision >= 2 },
+  { flower: 'Scleranthus', condition: r => r.indecision >= 2 && r.sadness >= 1 },
+  { flower: 'Elm',         condition: r => r.sadness >= 2 },
+  { flower: 'Gentian',     condition: r => r.sadness >= 1 },
+  { flower: 'Chicory',     condition: r => r.possessiveness >= 2 },
+  { flower: 'Agrimony',    condition: r => r.possessiveness >= 1 && r.loneliness >= 1 },
+  { flower: 'Water Violet',condition: r => r.loneliness >= 2 },
+  { flower: 'Heather',     condition: r => r.loneliness >= 2 && r.possessiveness >= 1 },
+  { flower: 'Clematis',    condition: r => r.dreamy >= 2 },
+  { flower: 'Honeysuckle', condition: r => r.dreamy >= 2 && r.sadness >= 1 },
+  { flower: 'Walnut',      condition: r => r.change >= 2 },
+];
+
+const FLOWER_EXPLANATIONS = {
+  'Aspen':       'Calma los miedos vagos e inexplicables, devolviendo serenidad.',
+  'Mimulus':     'Ayuda a afrontar miedos concretos con valentía y confianza.',
+  'Rock Rose':   'Alivia el pánico y el terror extremo, restaurando la calma.',
+  'Cerato':      'Refuerza la confianza en la propia intuición y criterio.',
+  'Scleranthus': 'Aporta equilibrio y decisión cuando estás entre dos opciones.',
+  'Elm':         'Restaura la confianza en quienes se sienten abrumados por sus responsabilidades.',
+  'Gentian':     'Levanta el ánimo y da fuerza para seguir tras un tropiezo.',
+  'Chicory':     'Transforma el amor posesivo en amor incondicional y generoso.',
+  'Agrimony':    'Permite expresar los sentimientos auténticos sin la máscara de alegría.',
+  'Water Violet':'Fomenta la conexión humana sin perder la independencia personal.',
+  'Heather':     'Ayuda a escuchar y conectar genuinamente con los demás.',
+  'Clematis':    'Ancla al presente y aumenta la concentración y el interés por la vida.',
+  'Honeysuckle': 'Libera el apego al pasado para vivir plenamente el presente.',
+  'Walnut':      'Protege durante cambios y transiciones importantes de la vida.',
+};
+
+/* ============================================================
+   ESTADO DE SESIÓN Y STORAGE
+============================================================ */
+const ADMIN_EMAIL = 'admin@floresbach.com';
+const ADMIN_PASS  = 'admin123';
+
+/** Obtiene la lista de usuarios (sin el admin, que está hardcoded) */
+function getUsers() {
+  return JSON.parse(localStorage.getItem('fb_users') || '[]');
+}
+function saveUsers(users) {
+  localStorage.setItem('fb_users', JSON.stringify(users));
+}
+
+function getDiagnostics() {
+  return JSON.parse(localStorage.getItem('fb_diagnostics') || '[]');
+}
+function saveDiagnostics(diags) {
+  localStorage.setItem('fb_diagnostics', JSON.stringify(diags));
+}
+
+/** Sesión guardada en sessionStorage */
+function getSession() {
+  const raw = sessionStorage.getItem('fb_session');
+  return raw ? JSON.parse(raw) : null;
+}
+function setSession(data) {
+  sessionStorage.setItem('fb_session', JSON.stringify(data));
+}
+function clearSession() {
+  sessionStorage.removeItem('fb_session');
+}
+
+/* ============================================================
+   NAVEGACIÓN
+============================================================ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + id);
+  if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+}
+
+function showPageQuiz() {
+  showPage('cuestionario');
+  const session = getSession();
+  if (!session) {
+    document.getElementById('quizGate').style.display = 'block';
+    document.getElementById('quizContent').style.display = 'none';
+  } else {
+    document.getElementById('quizGate').style.display = 'none';
+    document.getElementById('quizContent').style.display = 'block';
+    renderQuiz();
+  }
+}
+
+function showPageAdmin() {
+  const session = getSession();
+  if (!session || session.role !== 'admin') {
+    alert('Acceso denegado.');
+    return;
+  }
+  showPage('admin');
+  renderAdmin();
+}
+
+/* ============================================================
+   MODALS
+============================================================ */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  // Limpiar mensajes
+  document.querySelectorAll('#' + id + ' .form-msg').forEach(m => {
+    m.className = 'form-msg';
+    m.textContent = '';
+  });
+}
+
+// Cerrar modal al hacer click fuera
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) closeModal(this.id);
+  });
+});
+
+/* ============================================================
+   AUTH: LOGIN / REGISTER / LOGOUT
+============================================================ */
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass  = document.getElementById('loginPass').value;
+  const msg   = document.getElementById('loginMsg');
+
+  if (!email || !pass) {
+    return showMsg(msg, 'error', 'Por favor completa todos los campos.');
+  }
+
+  // Verificar admin
+  if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+    setSession({ email: ADMIN_EMAIL, name: 'Administrador', role: 'admin' });
+    closeModal('loginModal');
+    updateNavUI();
+    showPageAdmin();
+    return;
+  }
+
+  // Verificar usuario normal
+  const users = getUsers();
+  const user = users.find(u => u.email === email && u.password === pass);
+  if (!user) {
+    return showMsg(msg, 'error', 'Email o contraseña incorrectos.');
+  }
+
+  setSession({ email: user.email, name: user.name, role: 'user' });
+  closeModal('loginModal');
+  updateNavUI();
+  showPageQuiz();
+}
+
+function doRegister() {
+  const name  = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const pass  = document.getElementById('regPass').value;
+  const msg   = document.getElementById('regMsg');
+
+  if (!name || !email || !pass) {
+    return showMsg(msg, 'error', 'Por favor completa todos los campos.');
+  }
+  if (pass.length < 6) {
+    return showMsg(msg, 'error', 'La contraseña debe tener al menos 6 caracteres.');
+  }
+  if (email === ADMIN_EMAIL) {
+    return showMsg(msg, 'error', 'Este email no está disponible.');
+  }
+
+  const users = getUsers();
+  if (users.find(u => u.email === email)) {
+    return showMsg(msg, 'error', 'Ya existe una cuenta con este email.');
+  }
+
+  users.push({ name, email, password: pass, createdAt: new Date().toISOString() });
+  saveUsers(users);
+  showMsg(msg, 'success', '¡Cuenta creada! Iniciando sesión...');
+
+  setTimeout(() => {
+    setSession({ email, name, role: 'user' });
+    closeModal('registerModal');
+    updateNavUI();
+    showPageQuiz();
+  }, 1000);
+}
+
+function logout() {
+  clearSession();
+  updateNavUI();
+  showPage('inicio');
+}
+
+/* ============================================================
+   UI SEGÚN ROL
+============================================================ */
+function updateNavUI() {
+  const session = getSession();
+  const btnLogin    = document.getElementById('btnNavLogin');
+  const btnRegister = document.getElementById('btnNavRegister');
+  const btnLogout   = document.getElementById('btnNavLogout');
+  const navUserInfo = document.getElementById('nav-user-info');
+  const navAdmin    = document.getElementById('navAdminLink');
+  const mobileStrip = document.getElementById('mobileUserStrip');
+  const mobileName  = document.getElementById('mobileUserName');
+
+  if (session) {
+    btnLogin.style.display    = 'none';
+    btnRegister.style.display = 'none';
+    btnLogout.style.display   = 'inline-flex';
+    navUserInfo.style.display = 'inline';
+    navUserInfo.textContent   = `Hola, ${session.name.split(' ')[0]}`;
+    mobileStrip.style.display = 'flex';
+    mobileName.textContent    = `Hola, ${session.name}`;
+    navAdmin.style.display    = session.role === 'admin' ? 'list-item' : 'none';
+  } else {
+    btnLogin.style.display    = 'inline-flex';
+    btnRegister.style.display = 'inline-flex';
+    btnLogout.style.display   = 'none';
+    navUserInfo.style.display = 'none';
+    mobileStrip.style.display = 'none';
+    navAdmin.style.display    = 'none';
+  }
+}
+
+/* ============================================================
+   DIRECTORIO DE FLORES
+============================================================ */
+function renderFlowers() {
+  const grid = document.getElementById('flowersGrid');
+  grid.innerHTML = FLOWERS.map(f => `
+    <div class="flower-card">
+      <span class="flower-emoji">${f.emoji}</span>
+      <span class="flower-name">${f.name}</span>
+      <span class="flower-latin">${f.latin}</span>
+      <p class="flower-desc">${f.desc}</p>
+      <span class="flower-tag">${f.tag}</span>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   CUESTIONARIO
+============================================================ */
+let quizAnswers = {};
+
+function renderQuiz() {
+  quizAnswers = {};
+  document.getElementById('quizResult').style.display = 'none';
+
+  // Progress bars
+  const prog = document.getElementById('quizProgress');
+  prog.innerHTML = QUESTIONS.map((_,i) => `<div class="quiz-progress-bar" id="pb${i}"></div>`).join('');
+
+  // Pasos
+  const stepsEl = document.getElementById('quizSteps');
+  stepsEl.innerHTML = QUESTIONS.map((q, i) => `
+    <div class="quiz-step${i===0?' active':''}" id="step${i}">
+      <div class="question-card">
+        <div class="question-num">Pregunta ${i+1} de ${QUESTIONS.length}</div>
+        <div class="question-text">${q.text}</div>
+        <div class="options-grid">
+          ${q.options.map((opt, oi) => `
+            <label class="option-label" id="opt_${i}_${oi}" onclick="selectOption(${i},${oi},'${q.key}')">
+              <input type="radio" name="q${i}" value="${oi}">
+              <div class="option-dot"></div>
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        ${i > 0 ? `<button class="btn btn-outline" onclick="prevStep(${i})">← Anterior</button>` : '<div></div>'}
+        <button class="btn btn-primary" id="nextBtn${i}" onclick="nextStep(${i})" disabled>
+          ${i < QUESTIONS.length-1 ? 'Siguiente →' : 'Ver mi diagnóstico 🌸'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectOption(stepIndex, optIndex, key) {
+  // Marcar visualmente
+  QUESTIONS[stepIndex].options.forEach((_,oi) => {
+    const lbl = document.getElementById(`opt_${stepIndex}_${oi}`);
+    if (lbl) lbl.classList.toggle('selected', oi === optIndex);
+  });
+  quizAnswers[key] = optIndex; // 0,1,2,3
+  document.getElementById(`nextBtn${stepIndex}`).removeAttribute('disabled');
+}
+
+function nextStep(current) {
+  const key = QUESTIONS[current].key;
+  if (quizAnswers[key] === undefined) return;
+
+  document.getElementById(`step${current}`).classList.remove('active');
+  document.getElementById(`pb${current}`).classList.add('filled');
+
+  if (current < QUESTIONS.length - 1) {
+    document.getElementById(`step${current+1}`).classList.add('active');
+  } else {
+    // Mostrar resultado
+    document.querySelectorAll('.quiz-step').forEach(s => s.style.display='none');
+    showResult();
+  }
+}
+
+function prevStep(current) {
+  document.getElementById(`step${current}`).classList.remove('active');
+  document.getElementById(`pb${current-1}`).classList.remove('filled');
+  document.getElementById(`step${current-1}`).classList.add('active');
+}
+
+function showResult() {
+  const resultEl = document.getElementById('quizResult');
+  resultEl.style.display = 'block';
+  resultEl.classList.add('active');
+
+  // Calcular diagnóstico
+  const suggested = DIAGNOSIS_LOGIC
+    .filter(d => d.condition(quizAnswers))
+    .map(d => d.flower);
+
+  // Siempre recomendar al menos Gentian (esperanza)
+  if (suggested.length === 0) suggested.push('Gentian');
+  // Máximo 5 flores
+  const finalFlowers = [...new Set(suggested)].slice(0, 5);
+
+  // Renderizar flores
+  document.getElementById('resultFlowers').innerHTML =
+    finalFlowers.map(f => `<span class="result-flower-tag">🌸 ${f}</span>`).join('');
+
+  // Explicaciones
+  document.getElementById('resultExplanation').innerHTML =
+    finalFlowers.map(f => `
+      <div style="background:rgba(168,197,172,.12); border-radius:8px; padding:12px 16px; margin-bottom:10px;">
+        <strong style="color:var(--sage-light)">${f}</strong>
+        <p style="color:rgba(247,243,236,.7); font-size:.88rem; margin-top:4px">${FLOWER_EXPLANATIONS[f] || ''}</p>
+      </div>
+    `).join('');
+
+  // Guardar diagnóstico
+  const session = getSession();
+  if (session) {
+    const diags = getDiagnostics();
+    diags.push({
+      id:        Date.now(),
+      userId:    session.email,
+      userName:  session.name,
+      date:      new Date().toLocaleString('es-ES'),
+      answers:   { ...quizAnswers },
+      flowers:   finalFlowers,
+    });
+    saveDiagnostics(diags);
+  }
+
+  window.scrollTo({ top: document.getElementById('quizResult').offsetTop - 80, behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   ADMIN PANEL
+============================================================ */
+function renderAdmin() {
+  const diags = getDiagnostics();
+  const users = getUsers();
+
+  // Stats
+  document.getElementById('adminStats').innerHTML = `
+    <div class="admin-stat">
+      <div class="num">${users.length}</div>
+      <p>Usuarios registrados</p>
+    </div>
+    <div class="admin-stat">
+      <div class="num">${diags.length}</div>
+      <p>Diagnósticos realizados</p>
+    </div>
+    <div class="admin-stat">
+      <div class="num">${[...new Set(diags.map(d=>d.userId))].length}</div>
+      <p>Usuarios activos</p>
+    </div>
+  `;
+
+  // Diagnósticos
+  const container = document.getElementById('adminDiagnostics');
+  if (diags.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="es-icon">📊</div>
+        <h3>Sin diagnósticos aún</h3>
+        <p>Cuando los usuarios completen el cuestionario, los diagnósticos aparecerán aquí.</p>
+      </div>`;
+    return;
+  }
+
+  // Más recientes primero
+  const sorted = [...diags].reverse();
+  container.innerHTML = sorted.map(d => {
+    const answersList = Object.entries(d.answers).map(([k,v]) => {
+      const q = QUESTIONS.find(q => q.key === k);
+      const label = q ? q.options[v] : v;
+      const qText = q ? q.text : k;
+      return `<li>${qText} → <strong>${label}</strong></li>`;
+    }).join('');
+
+    return `
+      <div class="diagnostic-card">
+        <div class="diagnostic-meta">
+          <span class="diagnostic-user">👤 ${d.userName}</span>
+          <span style="font-size:.78rem; color:var(--sage)">${d.userId}</span>
+          <span class="diagnostic-date">📅 ${d.date}</span>
+        </div>
+        <div class="diagnostic-answers">
+          <details>
+            <summary>Ver respuestas del cuestionario</summary>
+            <ol>${answersList}</ol>
+          </details>
+        </div>
+        <div class="diagnostic-result">
+          <span>Flores recomendadas:</span>
+          ${d.flowers.map(f => `<span class="diag-flower">🌸 ${f}</span>`).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ============================================================
+   CONTACTO
+============================================================ */
+function sendContact() {
+  const name  = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const msg   = document.getElementById('contactMsg').value.trim();
+  const msgEl = document.getElementById('contactFormMsg');
+
+  if (!name || !email || !msg) {
+    return showMsg(msgEl, 'error', 'Por favor completa todos los campos.');
+  }
+
+  // Guardar en localStorage (simulación)
+  const contacts = JSON.parse(localStorage.getItem('fb_contacts') || '[]');
+  contacts.push({ name, email, msg, date: new Date().toISOString() });
+  localStorage.setItem('fb_contacts', JSON.stringify(contacts));
+
+  console.log('Mensaje de contacto recibido:', { name, email, msg });
+
+  showMsg(msgEl, 'success', '¡Mensaje enviado! Nos pondremos en contacto pronto.');
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactMsg').value = '';
+}
+
+/* ============================================================
+   UTILIDADES
+============================================================ */
+function showMsg(el, type, text) {
+  el.className = 'form-msg ' + type;
+  el.textContent = text;
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// Scroll to top
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('visible', window.scrollY > 300);
+});
+
+/* ============================================================
+   INICIALIZACIÓN
+============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderFlowers();
+  updateNavUI();
+
+  // Restaurar sesión existente
+  const session = getSession();
+  if (session) {
+    // Si era admin, mostramos inicio (no forzamos panel admin al recargar)
+  }
+});
+</script>
+</body>
+</html>
